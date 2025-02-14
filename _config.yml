@@ -1,0 +1,16 @@
+# Example Site settings
+
+#google_analytics: UA-NNNNNNNN-N
+
+header_pages:
+  - index.md
+  - projects.md
+  - posts.md
+
+footer: 'Follow me on <a href="https://x.com/MilanBonten">twitter</a> or connect with me on <a href="https://www.linkedin.com/in/milan-bonten/">linkedin</a>.'
+
+#style: light # dark (default) or light
+#listen_for_clients_preferred_style: true # true or false (default)
+
+plugins:
+  - jekyll-seo-tag
