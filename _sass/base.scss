@@ -66,8 +66,11 @@ input[type=submit] { font-size: $base-font-size;  font-family: $base-font-family
 input[type=submit]:hover { color: var(--background-color); background-color: var(--base-color); }
 *:focus { outline: none; }
 textarea { vertical-align: top; }
-img { width: 100%;}
-/**
+img { width: 100%; }
+code {background-color: black;
+    padding: 0px 3px;
+    border-radius: 2px;}
+/*
  * Code and syntax highlighting
  */
 .lineno { color: var(--code-color-1); margin-right: 15px; }
