@@ -5,30 +5,41 @@ permalink: /voxel-physics
 ---
 
 # Voxel Physics 
-*posted on 25-01-2025*
+*posted on 25-01-2025, last updated 11-05-2025*
 
-- [Introduction](./#introduction)
-- [Voxel Data](./#voxel-data)
-- [Collision detection](./#collision_detection)
-    - [Early out](./#early-out)
-    - [Shape Overlap](./#shape-overlap)
-    - [Voxel Transformation](./#voxel-transformation)
-- [Contact generation](./#contact-generation)
-    - [Basic contact](./#basic-contact)
-    - [Normal Lookup](./#normal-lookup)
-    - [Voxel types](./#voxel-types)
-- [Contact solving](./#contact-solving)
-    - [Rigidbody properties](./#rigidbody-properties)
-    - [Velocity Solving](./#velocity-solving)
-    - [Friction](./#friction)
-    - [Position Solving](./#position-solving)
+- [Introduction](#introduction)
+- [Voxel Data](#voxel-data)
+- [Collision detection](#collision-detection)
+    - [Early out](#early-out)
+    - [Shape Overlap](#shape-overlap)
+    - [Voxel Transformation](#voxel-transformation)
+- [Contact generation](#contact-generation)
+    - [Basic contact](#basic-contact)
+    - [Normal Lookup](#normal-lookup)
+    - [Voxel types](#voxel-types)
+- [Contact solving](#contact-solving)
+    - [Rigidbody properties](#rigidbody-properties)
+    - [Velocity Solving](#velocity-solving)
+    - [Friction](#friction)
+    - [Position Solving](#position-solving)
+- [Next Steps]()
 
 
 ## Introduction
 
-In this post I'm going to talk about how I did voxel physics. There are some limitations in my voxel physics implementation. First of all it is discrete, meaning it checks collision on a fixed timestep. So with a big enough timestep and a fast enough moving object, things can faze through each other. Secondly the performance isn’t great yet. I got about 100 dynamic voxel object running in ~10 milliseconds, if you make use of sleep states it you can have hundreds of objects in your scene, but again only about a hundred active, but there are a lot of places that can still be optimized. And third, this is not a full fletched physics engine yet, its missing features like callbacks on collisions, collision triggers, tags, raycasts, etc.
+In this post I'm going to talk about my implementation of voxel physics. I will go through the code that I wrote. A lot of the code is interdependend on eachother, so the order in which I explain each part is based on the order that they get called in the fixed update.
 
-The structure of the voxel physics loop looks like this (in order):
+The structure of the physics loop looks like this:
+```cpp
+void PhysicsSystem::fixed_update(){
+    apply_external_forces();
+    detect_collisions();
+    generate_contacts();
+    solve_contacts();
+    solve_positions();
+}
+```
+
 - For all rigidbodies, we apply the "applied velocities" meaning the outside velocities like impulses from the game and gravity.
 - We do collision detection between all rigidbodies save contact points when two bodies collide.
 - We solve the velocities with the itteritive constraint solver from the contact points.
@@ -41,11 +52,11 @@ Doing this gave me the following result:
   <source src="./media/final_product_demo.mp4" type="video/mp4">
 </video>
 
-keep in mind that in all my code snipets I use a game engine provided by school, this contains rendering, transforms and ECS. 
+keep in mind that in all my code snipets I use a game engine provided by my school, this contains rendering, transforms and [EnTT](https://github.com/skypjack/entt) (ECS). 
 
 ## Voxel Data
 
-I have a `VoxelCollider` class that stores the voxel shape data, in a vector of voxels, and the `width`, `height` and `depth` (x, y, z) of the oriented bounding box that the voxel object is inside of in world scale, not voxel scale. We use this oriented bounding box (OBB) to do the early out and the shape overlap. In other words, voxelcolliders are OBB's with a 3d voxel grid inside them.
+I have a `VoxelCollider` class that stores the voxel shape data, in a vector of voxels, and the `width`, `height` and `depth` (x, y, z) of the oriented bounding box (OBB) that the voxel object is inside of in world scale, not voxel scale. We use this OBB to do the early out and the shape overlap. In other words, voxelcolliders are OBB's with a 3d voxel grid inside them.
 
 ```cpp
 class VoxelCollider
@@ -56,13 +67,10 @@ public:
     float depth = 0.0f;
 
     VoxelData voxels = {};
-}
+};
 ```
 
-The voxels themselves have a voxel type that indicate the type of geometry the voxel is. This geometry type is used to reduce the number of contacts and collision checks. It goes hand in hand with the `normal_index`. Every voxel can have a certain number of normals based on its surrounding voxels. Saving both of these values can be stored in a single byte in C++, as I have done in my voxel class.
-
-*(Image) visualization of what the normals should look like in 2D*      
-![normal_example](./media/normal_example.png)
+The voxels themselves have a voxel type that indicate the type of "geometry" the voxel is. This geometry type is used to reduce the number of contacts and collision checks. It goes hand in hand with the `normal_index`. Every voxel can have a certain number of normals based on its surrounding voxels. Both of these values can be stored in a single byte in C++, as I have done in my voxel class.
 
 ```cpp
 enum VoxelType : uint8_t
@@ -84,7 +92,7 @@ struct Voxel
 The usage of the `type` and `normal_index` will be explained later in the post.
 
 
-##  Collision detection
+## Collision detection
 
 ### Early out
 
@@ -99,7 +107,7 @@ The idea of SAT is that you find if there is **any** axis that you are not overl
 `vert_a` and `vert_b` contain the vertices of their OBB in world space. `axes_a` and `axes_b` contain 3 vectors containing the normals of their OBB in world space. If `sat_early_out` returns true, we know we can early out, so we don't need to continue with collision detection.
 
 ```cpp
-bool bee::PhysicsSystem::sat_early_out(const Transform& transform_a,
+bool PhysicsSystem::sat_early_out(const Transform& transform_a,
                                        const VoxelCollider& vox_a,
                                        const Transform& transform_b,
                                        const VoxelCollider& vox_b)
@@ -132,7 +140,7 @@ bool bee::PhysicsSystem::sat_early_out(const Transform& transform_a,
 The way of actually knowing if they are not overlapping on any axis is by testing all of the axes and returning if any seperating axis is found. We do this by projecting the vertices of both objects on the axes and checking if there is an overlap in this line. If there is **any** axis that is seperated, we know there can't be a collision.
 
 ```cpp
-bool bee::PhysicsSystem::is_separated(const glm::vec3& axis, const Box& box_a, const Box& box_b) const
+bool PhysicsSystem::is_separated(const glm::vec3& axis, const Box& box_a, const Box& box_b) const
 {
     float min_a = 1e32f, max_a = -1e32f;
     float min_b = 1e32f, max_b = -1e32f;
@@ -170,7 +178,7 @@ We want to get the area of the shape that is overlapping, and we want to get the
 |||
 
 ```cpp
-void bee::PhysicsSystem::get_overlap(const Transform& transform_a,
+void PhysicsSystem::get_overlap(const Transform& transform_a,
                                      const VoxelCollider& vox_a,
                                      const Transform& transform_b,
                                      const VoxelCollider& vox_b,
@@ -335,6 +343,12 @@ static const glm::ivec3 normal_lut[26] {
 };
 ```
 
+If this is correct it should look like this. Where the green lines are the normals of the voxel they are inside of.
+
+<video width="100%" controls>
+  <source src="./media/beam_normals.mp4" type="video/mp4">
+</video>
+
 Because the normals are in local space they need to be transformed and normalized when used.
 
 ## Contact solving
@@ -454,9 +468,9 @@ const float restitution = body_a.elasticity * body_b.elasticity;
 const float friction = std::min(body_a.friction, body_b.friction);
 ```
 
-The inertia we calculated was in local space. So I transform the inertia so it is in world space using this function:
+The inertia we calculated is in local space. So I transform the inertia so it is in world space using this function:
 ```cpp
-const glm::mat3 bee::RigidBody::get_inv_world_inertia(const Transform& transform) const
+const glm::mat3 RigidBody::get_inv_world_inertia(const Transform& transform) const
 {
     const glm::mat3 rotation = glm::toMat3(transform.GetRotation());
     return rotation * inv_inertia * glm::transpose(rotation);
@@ -589,3 +603,12 @@ transform_b.SetRotation(glm::normalize(rot * transform_b.GetRotation()));
 ```
 
 After solving the positions we get rid of all the collisions and we start again with updating forces, generating contacts. etc. It is definitely possible and better to re-use contact points, but its not necessary.
+
+## Next steps
+This post is missing some performance optimizations that are recomended. These include sleep states for rigidbodies, warm starting in the collision resolution and multitreading is also easy to add for the contact generation part.
+
+A big inspiration for me for working on voxel physics was Teardown. And a big part of Teardown is the destruction. So I have also been working on voxel destruction with physics. The post on voxel physics destruction is coming soon.
+
+<video width="100%" controls>
+  <source src="./media/destruction_demo.mp4" type="video/mp4">
+</video>
