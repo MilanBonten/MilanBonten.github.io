@@ -47,9 +47,19 @@ I have also done multiple internships. I have done 1 internship at Eurocontrol, 
   <div class="project-text">
     <h1>Zenterra</h1>
     <p>As part of a great team of designers, artists, and programmers, we developed a voxel based game using our custom engine (Kudzu engine). Because we made voxel game engine it already defined som of the style and mechanics, but we turned those constraint into a creative opportunity. I contributed mostly as a gameplay programmer, where I was responsible for implementing core mechanics and player interactions. This project showcased not only our engine's capabilities but also our team's ability to deliver a polished and engaging experience from the ground up.</p>
-    <a href="./voxel-physics">Learn more →</a>
+    <a href="https://buas.itch.io/zentera">Itch.io →</a>
   </div>
     <div class="project-image">
     <img src="vV0ufl.png" alt="alt text">
   </div>
 </div>
+
+<hr>
+<br>
+
+# Posts
+
+There is not much here yet, but here you go:
+
+- [25-01-2025] [Voxel Physics](./voxel-physics)
+- [Coming soon] Voxel Destruction
