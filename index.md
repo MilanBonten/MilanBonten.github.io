@@ -55,6 +55,30 @@ I have also done multiple internships. I have done 1 internship at Eurocontrol, 
 </div>
 
 <hr>
+
+<div class="project-box">
+  <div class="project-image">
+    <img src="" alt="project image">
+  </div>
+  <div class="project-text">
+    <h1>2D physics and Pathfinding</h1>
+    <p></p>
+  </div>
+</div>
+
+<hr>
+
+<div class="project-box">
+  <div class="project-text">
+    <h1>Falling sand simulation in a custom raytracer</h1>
+    <p></p>
+  </div>
+    <div class="project-image">
+    <img src="" alt="project image">
+  </div>
+</div>
+
+<hr>
 <br>
 
 # Posts
