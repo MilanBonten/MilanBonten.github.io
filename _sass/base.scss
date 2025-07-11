@@ -157,3 +157,17 @@ pre { background-color: #000000;  border: none; border-radius: 10px; padding: 10
 .project-text {
   flex: 1;
 }
+
+.project-hor {
+  display: flex;
+  gap: 16px; /* space between images */
+  align-items: center; /* vertical alignment */
+  justify-content: center; /* horizontal centering */
+}
+
+.project-hor-image img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}

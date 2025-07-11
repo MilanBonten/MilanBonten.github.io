@@ -24,8 +24,13 @@ permalink: /voxel-physics
     - [Position Solving](#position-solving)
 - [Next Steps]()
 
+<br>
+
+<hr>
 
 ## Introduction
+
+<hr>
 
 In this post I'm going to talk about my implementation of voxel physics. I will go through the code that I wrote. A lot of the code is interdependend on eachother, so the order in which I explain each part is based on the order that they get called in the fixed update.
 
@@ -54,7 +59,11 @@ Doing this gave me the following result:
 
 keep in mind that in all my code snipets I use a game engine provided by my school, this contains rendering, transforms and [EnTT](https://github.com/skypjack/entt) (ECS). 
 
+<hr>
+
 ## Voxel Data
+
+<hr>
 
 I have a `VoxelCollider` class that stores the voxel shape data, in a vector of voxels, and the `width`, `height` and `depth` (x, y, z) of the oriented bounding box (OBB) that the voxel object is inside of in world scale, not voxel scale. We use this OBB to do the early out and the shape overlap. In other words, voxelcolliders are OBB's with a 3d voxel grid inside them.
 
@@ -91,8 +100,11 @@ struct Voxel
 
 The usage of the `type` and `normal_index` will be explained later in the post.
 
+<hr>
 
 ## Collision detection
+
+<hr>
 
 ### Early out
 
@@ -246,7 +258,13 @@ if (voxel_a.type != VoxelType::Corner && !(voxel_a.type == VoxelType::Edge && vo
     continue;
 ```
 
+
+<hr>
+
 ## Contact generation
+
+<hr>
+
 ### Basic contact
 
 Then we do the actual collision check. By getting the world position of both voxels and doing a distance check.
@@ -351,7 +369,11 @@ If this is correct it should look like this. Where the green lines are the norma
 
 Because the normals are in local space they need to be transformed and normalized when used.
 
+<hr>
+
 ## Contact solving
+
+<hr>
 
 I have limited knowledge in physics, so in this part I mostly talk about my implementation of the constraint solver, not how it works in detail. If you want to know more about how constraint solvers work, I highly recommend taking a look at [Understanding Collision Constraint Solvers by Erik Onarheim](https://erikonarheim.com/posts/understanding-collision-constraint-solvers/).
 
@@ -604,7 +626,12 @@ transform_b.SetRotation(glm::normalize(rot * transform_b.GetRotation()));
 
 After solving the positions we get rid of all the collisions and we start again with updating forces, generating contacts. etc. It is definitely possible and better to re-use contact points, but its not necessary.
 
+<hr>
+
 ## Next steps
+
+<hr>
+
 This post is missing some performance optimizations that are recomended. These include sleep states for rigidbodies, warm starting in the collision resolution and multitreading is also easy to add for the contact generation part.
 
 A big inspiration for me for working on voxel physics was Teardown. And a big part of Teardown is the destruction. So I have also been working on voxel destruction with physics. The post on voxel physics destruction is coming soon.
