@@ -4,8 +4,6 @@
 
 header_pages:
   - index.md
-  - projects.md
-  - posts.md
 
 footer: 'Follow me on <a href="https://x.com/MilanBonten">twitter</a> or connect with me on <a href="https://www.linkedin.com/in/milan-bonten/">linkedin</a>.'
 
