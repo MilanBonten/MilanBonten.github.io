@@ -12,3 +12,4 @@ footer: 'Follow me on <a href="https://x.com/MilanBonten">twitter</a> or connect
 
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
