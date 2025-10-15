@@ -1,5 +1,5 @@
 ---
-title: /voxel-physics
+title: Voxel Physics
 layout: page
 permalink: /voxel-physics
 ---

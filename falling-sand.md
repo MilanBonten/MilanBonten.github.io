@@ -1,5 +1,5 @@
 ---
-title: /falling-sand
+title: Falling Sand Sim
 layout: page
 permalink: /falling-sand
 ---

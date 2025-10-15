@@ -1,5 +1,5 @@
 ---
-title: /zentera
+title: Zentera
 layout: page
 permalink: /zentera
 ---

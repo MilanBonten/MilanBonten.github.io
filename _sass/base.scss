@@ -136,6 +136,22 @@ pre { background-color: #000000;  border: none; border-radius: 10px; padding: 10
 .highlight .vi { color: var(--code-color-7); } /* Name.Variable.Instance */
 .highlight .il { color: var(--code-color-14); } /* Literal.Number.Integer.Long */
 
+@media only screen and (max-width: 600px) {
+  .project-box {
+    flex-direction: column; /* Stack items vertically */
+    gap: 10px; /* Adjust gap between items */
+  }
+
+  .project-image {
+    flex: 0 0 100%; /* Make the image take full width */
+    border-radius: 8px;
+  }
+
+  .project-text {
+    flex: 0 0 100%; /* Make the text take full width */
+  }
+}
+
 .project-box {
   display: flex;
   padding: 16px;
@@ -156,6 +172,13 @@ pre { background-color: #000000;  border: none; border-radius: 10px; padding: 10
 
 .project-text {
   flex: 1;
+}
+
+.youtube-embed {
+  width:100%;
+  aspect-ratio: 16 / 9;
+  border:0;
+  display:block;
 }
 
 .project-hor {
