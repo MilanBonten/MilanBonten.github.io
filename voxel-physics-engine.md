@@ -1,8 +1,10 @@
 ---
-title: Voxel Physics Engine
+title: "Voxel Physics Engine - Milan Bonten"
+description: "Custom voxel-based physics engine inspired by Teardown, featuring dynamic destruction and rigid body simulation."
 layout: page
 permalink: /voxel-physics-engine
 ---
+
 
 # Voxel Physics Engine
 <hr>
@@ -29,7 +31,9 @@ So with some optimizations which include: basic sleep states, SAT early out, onl
 Because of the succes of my voxel physics proof of concept we got the chance to work on the chance to build a game engine from my project. So the Kudzu engine was created. This was a group project with multiple engine, tools, graphics and gameplay programmers. We worked with a total of 7 people on this engine. I continued to add features and performance optimizations to my physics, while integrating it into Kudzu. These features include collision layers, triggers, callbacks, scripting interface and destruction. Later in the project I also helped with creating the [demo game](https://tanyautor.itch.io/kudzu-puzzle-demo).
 
 
-<iframe class="youtube-embed" src="https://www.youtube.com/embed/uvLZn1X_R0Q" title="Kudzu Engine - Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/uvLZn1X_R0Q" class="youtube-embed" allowfullscreen></iframe>
+
+<!-- <iframe class="youtube-embed" src="https://www.youtube.com/embed/uvLZn1X_R0Q" title="Kudzu Engine - Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
 
 
 Creation of kudzu engine based on my project. Working in team, center of mass, voxel renderer instead of mesh renderer. Integration with kudzu. my contributions to kudzu. Kudzu shown to work as an engine becasue of Zentera.
