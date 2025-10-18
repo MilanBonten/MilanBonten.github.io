@@ -7,6 +7,7 @@ permalink: /voxel-physics-engine
 
 
 # Voxel Physics Engine
+<p><i class="fas fa-users"></i> Solo  <i class="fas fa-clock"></i> 24 weeks  <i class="fas fa-tools"></i> C++ (Custom Engine)</p>
 <hr>
 
 *For a technical explanation of the physics go to* <a href="./voxel-physics">*Physics Explained →*</a>
