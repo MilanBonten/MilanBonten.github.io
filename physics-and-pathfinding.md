@@ -7,7 +7,6 @@ permalink: /physics-and-pathfinding
 # 2D Physics and Pathfinding
 <hr>
 
-
 ## Pathfinding
 
 
