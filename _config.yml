@@ -1,14 +1,24 @@
-# Example Site settings
-
-#google_analytics: UA-NNNNNNNN-N
-
 header_pages:
   - index.md
 
-footer: 'Follow me on <a href="https://x.com/MilanBonten">twitter</a> or connect with me on <a href="https://www.linkedin.com/in/milan-bonten/">linkedin</a>.'
+title: Milan Bonten - Game Engineer & Physics Programmer
+description: Portfolio showcasing physics engines, voxel systems, and game development projects by Milan Bonten, BUAS student specializing in physics programming.
+author: Milan Bonten
 
-#style: light # dark (default) or light
-#listen_for_clients_preferred_style: true # true or false (default)
+# SEO settings
+twitter:
+  username: MilanBonten
+  card: summary
+
+# Social profiles
+social:
+  name: Milan Bonten
+  links:
+    - https://github.com/milanbonten
+    - https://twitter.com/MilanBonten
+    - https://www.linkedin.com/in/milan-bonten/
+
+footer: 'Follow me on <a href="https://x.com/MilanBonten">twitter</a> or connect with me on <a href="https://www.linkedin.com/in/milan-bonten/">linkedin</a>.'
 
 plugins:
   - jekyll-seo-tag

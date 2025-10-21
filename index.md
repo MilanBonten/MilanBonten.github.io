@@ -1,5 +1,6 @@
 ---
-title: Home
+title: Milan Bonten - Game Engineer & Physics Programmer
+description: Portfolio showcasing physics engines, voxel systems, and game development projects by Milan Bonten, BUAS student specializing in physics programming.
 layout: home
 permalink: /
 ---
