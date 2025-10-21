@@ -1,5 +1,6 @@
 ---
-title: Voxel Physics
+title: Voxel Physics - Milan Bonten
+description: My custom voxel-based physics engine inspired by Teardown explained. Featuring collision detection, contact generation, and contact solving with sequential impulses.
 layout: page
 permalink: /voxel-physics
 ---
@@ -375,7 +376,7 @@ Because the normals are in local space they need to be transformed and normalize
 
 <hr>
 
-I have limited knowledge in physics, so in this part I mostly talk about my implementation of the constraint solver, not how it works in detail. If you want to know more about how constraint solvers work, I highly recommend taking a look at [Understanding Collision Constraint Solvers by Erik Onarheim](https://erikonarheim.com/posts/understanding-collision-constraint-solvers/).
+I have limited knowledge in physics, so in this part I mostly talk about my implementation of the sequential impulse solver, not how it works in detail. If you want to know more about how sequential impulse work, I highly recommend taking a look at [Understanding Collision Constraint Solvers by Erik Onarheim](https://erikonarheim.com/posts/understanding-collision-constraint-solvers/) and [Box2D](https://box2d.org/publications/).
 
 ### Rigidbody properties
 
@@ -634,7 +635,7 @@ After solving the positions we get rid of all the collisions and we start again 
 
 This post is missing some performance optimizations that are recomended. These include sleep states for rigidbodies, warm starting in the collision resolution and multitreading is also easy to add for the contact generation part.
 
-A big inspiration for me for working on voxel physics was Teardown. And a big part of Teardown is the destruction. So I have also been working on voxel destruction with physics. The post on voxel physics destruction is coming soon.
+A big inspiration for me for working on voxel physics was Teardown. And a big part of Teardown is the destruction. So I have also been working on voxel destruction with physics.
 
 <video width="100%" controls>
   <source src="./media/destruction_demo.mp4" type="video/mp4">

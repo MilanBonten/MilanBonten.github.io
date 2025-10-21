@@ -1,6 +1,6 @@
 ---
-title: "Voxel Physics Engine - Milan Bonten"
-description: "Custom voxel-based physics engine inspired by Teardown, featuring dynamic destruction and rigid body simulation."
+title: Voxel Physics Engine - Milan Bonten
+description: Custom voxel-based physics engine inspired by Teardown, featuring dynamic destruction and rigid body simulation.
 layout: page
 permalink: /voxel-physics-engine
 ---
