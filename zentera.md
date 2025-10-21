@@ -1,5 +1,6 @@
 ---
-title: Zentera
+title: Zentera - Milan Bonten
+description: 3D puzzle platformer built with the custom Kudzu Engine, featuring voxel-based physics and diorama-style gameplay inspired by Captain Toad Treasure Tracker.
 layout: page
 permalink: /zentera
 ---
