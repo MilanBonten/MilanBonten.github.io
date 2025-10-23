@@ -23,7 +23,7 @@ permalink: /voxel-physics
     - [Velocity Solving](#velocity-solving)
     - [Friction](#friction)
     - [Position Solving](#position-solving)
-- [Next Steps]()
+- [Next Steps](#next-steps)
 
 <br>
 
