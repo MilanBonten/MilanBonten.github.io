@@ -23,4 +23,4 @@ While working on Zentera I worked primarily as a gameplay programmer. My biggest
 
 In the end we won some reward on our school for Zentera, we won: year 2 best tech, year 2 best design and year 2 industry award. Although these school awards aren't the most prestigious. It was still nice to know our game was the best one game from year 2. It was very interesting to work with designers and artist inside our own custom engine, because you work way more towards their specific needs. 
 
-<iframe src="https://www.youtube.com/embed/Z_Zsby4ZBBI" class="youtube-embed" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/Z_Zsby4ZBBI?rel=0" class="youtube-embed" allowfullscreen ></iframe>
