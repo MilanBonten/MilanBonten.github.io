@@ -1,5 +1,5 @@
 ---
-title: 2D Physics And Pathfinding
+title: 2D Physics And Pathfinding - Milan Bonten
 layout: page
 permalink: /physics-and-pathfinding
 ---

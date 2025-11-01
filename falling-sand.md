@@ -1,5 +1,5 @@
 ---
-title: Falling Sand Sim
+title: Falling Sand Simulation - Milan Bonten
 layout: page
 permalink: /falling-sand
 ---
