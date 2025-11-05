@@ -1,5 +1,5 @@
 ---
-title: Milan Bonten - Game & Physics Programmer
+title: Milan Bonten - Physics & Gameplay Programmer
 description: Portfolio showcasing physics engines, voxel systems, and game development projects by Milan Bonten, BUAS student specializing in physics programming.
 layout: home
 permalink: /
@@ -10,7 +10,7 @@ permalink: /
 <div class="project-box">
   <div class="project-text">
     <h1 style="margin-bottom: 0px; height: 1.75rem;">Milan Bonten</h1>
-    <span style="font-size: 1rem;">Physics & Gameplay Engineer</span>
+    <span style="font-size: 1rem;">Physics & Gameplay Programmer</span>
     <p style="margin-top: 1rem;">I’m Dutch and currently studying Game Development at BUAS. I have worked with most game programming fields such as engine, tools, graphics, AI, and procedural generation, but I’m currently most focused on physics. My best project so far is a custom voxel physics engine. Before BUAS, I studied at SintLucas, working mostly with Unity in multidisciplinary teams. I’ve also done internships at Eurocontrol and Ix Technologies, where I gained experience in both software and game development.</p>
   </div>
   <div class="project-image">
